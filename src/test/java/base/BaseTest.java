@@ -12,7 +12,7 @@ public class BaseTest {
 
     public WebDriver driver; //
 
-    @BeforeMethod //
+    @BeforeMethod(alwaysRun = true)//
     public void setup() {
         driver = new ChromeDriver(); //
         driver.manage().window().maximize();
@@ -20,7 +20,7 @@ public class BaseTest {
         driver.get("https://www.saucedemo.com"); //
     }
 
-    @AfterMethod //
+    @AfterMethod(alwaysRun = true) //
     public void teardown() {
         if (driver != null) {
             driver.quit(); //
